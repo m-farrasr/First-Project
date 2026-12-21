@@ -3,223 +3,256 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3eb">
-  <meta name="description" content="Sebuah ruang kecil untuk belajar, mencoba, dan terus berkembang di dunia web.">
-  <title>Ruang Pertama — Belajar, bikin, ulangi.</title>
+  <meta name="theme-color" content="#101a27">
+  <meta name="description" content="Main Lompat Senja: lari, melompat, dan kumpulkan kunang-kunang. Seberapa jauh kamu bisa bertahan?">
+  <title>Lompat Senja — Temani si Kecil Pulang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      color-scheme: light;
-      --paper: #f6f3eb;
-      --ink: #1d211e;
-      --muted: #656b63;
-      --line: #deddd3;
-      --blue: #3156e8;
-      --lime: #d3f26a;
-      --orange: #f47e55;
-      --mono: "DM Mono", monospace;
-      --sans: "DM Sans", sans-serif;
-      --display: "Space Grotesk", sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
-    .shell { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
-    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: -.04em; }
-    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--ink); color: var(--lime); font-size: 17px; transform: rotate(-7deg); }
-    .nav { display: flex; align-items: center; gap: 34px; font-size: 12px; font-weight: 600; color: #555b53; }
-    .nav a:hover { color: var(--blue); }
-    .nav .nav-cta { padding: 11px 16px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); transition: .2s ease; }
-    .nav .nav-cta:hover { background: var(--ink); color: white; }
-    .hero { display: grid; grid-template-columns: 1.03fr .97fr; gap: 48px; align-items: center; padding: 89px 0 98px; min-height: 610px; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; font: 11px var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
-    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #79a833; box-shadow: 0 0 0 4px #e6edcf; }
-    h1 { margin: 25px 0 22px; max-width: 610px; font: 600 clamp(54px, 6.4vw, 82px)/.99 var(--display); letter-spacing: -.075em; }
-    h1 .highlight { position: relative; z-index: 0; white-space: nowrap; }
-    h1 .highlight::after { content: ""; position: absolute; z-index: -1; height: 23%; left: -3px; right: -5px; bottom: 5px; background: var(--lime); transform: rotate(-1.5deg); }
-    .hero-copy { max-width: 425px; color: var(--muted); font-size: 15px; line-height: 1.8; }
-    .hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 32px; }
-    .button { display: inline-flex; align-items: center; gap: 13px; padding: 15px 20px; border-radius: 5px; background: var(--blue); color: white; font-size: 12px; font-weight: 700; box-shadow: 0 5px 0 #1e3cb4; transition: transform .18s, box-shadow .18s; }
-    .button:hover { transform: translateY(2px); box-shadow: 0 3px 0 #1e3cb4; }
-    .button span { font-size: 17px; line-height: 10px; }
-    .text-link { font-size: 12px; font-weight: 700; border-bottom: 1px solid #989b91; padding-bottom: 3px; }
-    .hero-art { position: relative; min-height: 400px; display: grid; place-items: center; }
-    .art-orbit { position: absolute; width: 385px; height: 385px; border: 1px solid #d5d4ca; border-radius: 50%; }
-    .art-orbit::before, .art-orbit::after { content: ""; position: absolute; border: 1px solid #deddd3; border-radius: 50%; inset: 28px; }
-    .art-orbit::after { inset: 58px; }
-    .browser { position: relative; z-index: 1; width: min(390px, 88%); border: 1px solid #292e2a; border-radius: 11px; background: #202521; box-shadow: 17px 19px 0 rgba(29,33,30,.09), 0 28px 65px rgba(31,37,29,.18); transform: rotate(3deg); overflow: hidden; }
-    .browser-bar { height: 39px; display: flex; align-items: center; padding: 0 13px; gap: 6px; border-bottom: 1px solid #373e38; background: #292f2a; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #f17e5c; }
-    .dot:nth-child(2) { background: #e8c35e; }.dot:nth-child(3) { background: #93c56c; }
-    .address { margin: 0 auto; padding: 4px 31px; border-radius: 4px; background: #202521; color: #a7afa5; font: 8px var(--mono); }
-    .browser-content { padding: 24px 23px 26px; min-height: 260px; color: #e8eadf; }
-    .mini-label { color: #aab69e; font: 8px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
-    .mini-title { margin: 17px 0 9px; font: 600 38px/.98 var(--display); letter-spacing: -.07em; }
-    .mini-title span { color: var(--lime); }
-    .mini-desc { max-width: 240px; color: #aab1a7; font-size: 9px; line-height: 1.7; }
-    .mini-button { display: inline-block; margin-top: 17px; padding: 9px 13px; border-radius: 3px; background: var(--lime); color: var(--ink); font-size: 8px; font-weight: 800; }
-    .mini-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 23px; padding-top: 12px; border-top: 1px solid #3b433c; color: #939c92; font: 7px var(--mono); }
-    .sticker { position: absolute; z-index: 2; display: grid; place-items: center; }
-    .sticker-star { width: 66px; height: 66px; top: 16px; right: 12px; color: var(--ink); font-size: 49px; transform: rotate(12deg); }
-    .sticker-note { left: 3px; bottom: 42px; width: 123px; height: 82px; padding: 12px; background: var(--orange); color: #2a211e; font: 10px/1.5 var(--mono); transform: rotate(-8deg); box-shadow: 4px 5px 0 rgba(29,33,30,.11); }
-    .sticker-note strong { display: block; font-size: 15px; }
-    .sticker-pill { right: 18px; bottom: 56px; padding: 10px 14px; border: 1px solid #c9c9bd; border-radius: 999px; background: var(--paper); font: 9px var(--mono); transform: rotate(5deg); }
-    .scroll-cue { position: absolute; bottom: 0; left: 0; display: flex; align-items: center; gap: 11px; color: #858980; font: 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-    .scroll-cue::before { content: ""; width: 1px; height: 28px; background: var(--ink); }
-    .ticker { overflow: hidden; border-block: 1px solid #cfd0c4; background: var(--lime); }
-    .ticker-track { min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 27px; white-space: nowrap; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-    .ticker-star { font-size: 18px; }
-    .section { padding: 104px 0; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 43px; }
-    .section-tag { margin-bottom: 15px; color: var(--blue); font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-    h2 { margin: 0; font: 600 clamp(35px, 4vw, 50px)/1.07 var(--display); letter-spacing: -.065em; }
-    .section-intro { max-width: 330px; margin: 0 0 3px; color: var(--muted); font-size: 13px; line-height: 1.75; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .card { position: relative; min-height: 218px; padding: 25px; border: 1px solid var(--line); background: rgba(255,255,255,.25); transition: transform .2s, border-color .2s; }
-    .card:hover { transform: translateY(-4px); border-color: #b7b9ac; }
-    .card-number { color: #999d91; font: 10px var(--mono); }
-    .card-icon { width: 38px; height: 38px; display: grid; place-items: center; margin: 23px 0 18px; border-radius: 11px; background: #e6ebff; color: var(--blue); font: 17px var(--mono); transform: rotate(-4deg); }
-    .card:nth-child(2) .card-icon { background: #fbe5da; color: #b84d2b; }
-    .card:nth-child(3) .card-icon { background: #e7edce; color: #556d27; }
-    .card h3 { margin: 0 0 8px; font: 600 18px var(--display); letter-spacing: -.04em; }
-    .card p { max-width: 270px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
-    .project { display: grid; grid-template-columns: 1fr 1fr; min-height: 365px; background: #222822; color: #f4f1e8; overflow: hidden; }
-    .project-copy { padding: 48px; align-self: center; }
-    .project-label { color: var(--lime); font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-    .project h2 { margin: 18px 0 16px; font-size: 41px; }
-    .project p { max-width: 360px; color: #b2b8ac; font-size: 13px; line-height: 1.75; }
-    .project-link { display: inline-flex; gap: 10px; align-items: center; margin-top: 18px; color: var(--lime); font-size: 11px; font-weight: 700; }
-    .project-art { position: relative; min-height: 365px; display: grid; place-items: center; background: #d4ef76; overflow: hidden; }
-    .project-art::before { content: ""; position: absolute; width: 310px; height: 310px; border: 1px solid rgba(29,33,30,.22); border-radius: 50%; }
-    .project-art::after { content: ""; position: absolute; width: 235px; height: 235px; border: 1px solid rgba(29,33,30,.2); border-radius: 50%; }
-    .project-window { position: relative; z-index: 1; width: 240px; height: 175px; padding: 17px; background: var(--paper); color: var(--ink); box-shadow: 12px 13px 0 rgba(29,33,30,.18); transform: rotate(-5deg); }
-    .project-window-top { display: flex; justify-content: space-between; font: 7px var(--mono); color: #72786f; }
-    .project-window-title { margin-top: 26px; font: 600 25px/.98 var(--display); letter-spacing: -.07em; }
-    .project-window-title span { color: var(--blue); }
-    .project-window-line { width: 125px; height: 4px; margin-top: 12px; background: #e1e2d9; }
-    .project-window-line.short { width: 83px; margin-top: 6px; }
-    .project-window-chip { display: inline-block; margin-top: 17px; padding: 6px 9px; background: var(--blue); color: white; font: 7px var(--mono); }
-    .end-note { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 73px 0 67px; border-top: 1px solid var(--line); }
-    .end-note p { margin: 0; font: 500 clamp(26px, 4vw, 43px)/1.1 var(--display); letter-spacing: -.06em; }
-    .end-note p span { color: var(--blue); }
-    .end-link { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; padding: 14px 17px; border: 1px solid var(--ink); border-radius: 4px; font-size: 11px; font-weight: 700; transition: .2s; }
-    .end-link:hover { background: var(--ink); color: white; }
-    footer { border-top: 1px solid var(--line); }
-    .footer-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #777d73; font: 9px var(--mono); }
-    .footer-links { display: flex; gap: 22px; }
-    .footer-links a:hover { color: var(--blue); }
-    @media (max-width: 760px) {
-      .shell { width: min(100% - 38px, 560px); }
-      .topbar { height: 70px; }
-      .nav { gap: 16px; }.nav a:not(.nav-cta) { display: none; }.nav .nav-cta { padding: 9px 13px; }
-      .hero { grid-template-columns: 1fr; gap: 20px; padding: 70px 0 79px; }
-      h1 { font-size: clamp(56px, 12vw, 78px); }
-      .hero-copy { font-size: 14px; }
-      .hero-art { min-height: 370px; margin-top: 6px; }
-      .art-orbit { width: 330px; height: 330px; }
-      .browser { width: min(360px, 86%); }
-      .sticker-star { right: 1px; top: 4px; }
-      .sticker-note { left: -3px; bottom: 26px; }
-      .sticker-pill { right: 0; bottom: 40px; }
-      .scroll-cue { bottom: 0; }
-      .ticker-track { justify-content: flex-start; padding-left: 20px; gap: 20px; min-height: 49px; font-size: 9px; }
-      .section { padding: 76px 0; }
-      .section-heading { display: block; margin-bottom: 30px; }
-      .section-intro { margin-top: 18px; }
-      .cards { grid-template-columns: 1fr; gap: 10px; }
-      .card { min-height: 187px; }
-      .card-icon { margin: 16px 0 13px; }
-      .project { grid-template-columns: 1fr; }
-      .project-copy { padding: 34px 26px; }
-      .project h2 { font-size: 36px; }
-      .project-art { min-height: 280px; }
-      .project-art::before { width: 250px; height: 250px; }.project-art::after { width: 185px; height: 185px; }
-      .end-note { align-items: flex-start; flex-direction: column; padding: 53px 0; }
-      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 19px 0; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    :root{color-scheme:dark;--night:#101a27;--panel:#172435;--panel2:#1d2c3d;--line:#304153;--ink:#f4f2e9;--muted:#a4b0ba;--mint:#b8f3ce;--gold:#ffce72;--blue:#8eb8ff;--sans:"DM Sans",sans-serif;--display:"Space Grotesk",sans-serif;--mono:"DM Mono",monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -30%,#24384b 0,transparent 58%),var(--night);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button{font:inherit}a{color:inherit;text-decoration:none}.shell{width:min(1100px,calc(100% - 48px));margin-inline:auto}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(164,176,186,.14)}.brand{display:flex;align-items:center;gap:11px;font:700 15px var(--display);letter-spacing:-.04em}.brand-mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(184,243,206,.48);border-radius:11px;background:#1a3440;color:var(--mint);font-size:17px}.top-note{display:flex;align-items:center;gap:9px;color:var(--muted);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 11px #91e6ba}
+    .intro{padding:53px 0 30px;text-align:center}.eyebrow{display:flex;justify-content:center;align-items:center;gap:9px;color:var(--mint);font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase}.eyebrow span{color:var(--gold);font-size:14px}.intro h1{margin:16px 0 10px;font:600 clamp(38px,6vw,62px)/1 var(--display);letter-spacing:-.075em}.intro h1 em{color:var(--mint);font-style:normal}.intro p{max-width:510px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.75}
+    .game-wrap{padding-bottom:30px}.game-card{overflow:hidden;border:1px solid #344556;border-radius:16px;background:linear-gradient(145deg,#1c2a39,#142131 64%);box-shadow:0 26px 80px rgba(0,0,0,.25)}.game-top{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 23px;border-bottom:1px solid rgba(164,176,186,.13)}.game-name{display:flex;align-items:center;gap:11px;font:600 14px var(--display)}.game-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#294338;color:var(--mint);font-size:17px}.game-label{display:block;margin-top:3px;color:#91a0ad;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.stats{display:flex;align-items:center;gap:23px}.stat{text-align:right}.stat-label{display:block;color:#94a3af;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.stat-value{display:block;margin-top:3px;color:var(--ink);font:600 20px var(--display);letter-spacing:-.04em}.stat-value small{color:var(--gold);font-size:13px}
+    .scene{position:relative;height:310px;overflow:hidden;background:#1c3548}.scene canvas{display:block;width:100%;height:100%;touch-action:manipulation}.scene-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,25,38,.08),transparent 28%,transparent 80%,rgba(12,21,31,.18))}.game-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(13,24,36,.57);backdrop-filter:blur(4px);transition:opacity .2s,visibility .2s}.game-overlay.hidden{visibility:hidden;opacity:0;pointer-events:none}.overlay-box{max-width:370px;text-align:center}.overlay-kicker{color:var(--mint);font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase}.overlay-title{margin:10px 0 9px;font:600 clamp(28px,5vw,39px)/1.05 var(--display);letter-spacing:-.06em}.overlay-text{max-width:320px;margin:0 auto;color:#d0d5d4;font-size:12px;line-height:1.7}.play-button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:19px;padding:0 22px;border:0;border-radius:8px;background:var(--mint);color:#15252a;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 4px 0 #72bd99;transition:transform .15s,box-shadow .15s}.play-button:hover{transform:translateY(2px);box-shadow:0 2px 0 #72bd99}.play-button:focus-visible,.jump-button:focus-visible,.pause-button:focus-visible{outline:3px solid white;outline-offset:3px}.keycap{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:1px solid rgba(244,242,233,.34);border-radius:5px;color:white;font:10px var(--mono)}
+    .game-controls{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:10px 20px;border-top:1px solid rgba(164,176,186,.13)}.hint{display:flex;align-items:center;gap:9px;color:#aab5bf;font-size:11px}.hint b{color:var(--mint);font-weight:600}.hint-keys{display:flex;gap:4px}.hint-keys .keycap{height:20px;min-width:20px;font-size:9px}.control-right{display:flex;align-items:center;gap:9px}.pause-button{width:36px;height:34px;display:grid;place-items:center;border:1px solid #3a4b5c;border-radius:7px;background:#202f40;color:var(--ink);cursor:pointer}.jump-button{display:none;min-height:36px;padding:0 14px;border:1px solid rgba(184,243,206,.35);border-radius:7px;background:#274538;color:var(--mint);font-size:11px;font-weight:700;touch-action:manipulation}
+    .below{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0 60px}.tip,.record{display:flex;align-items:center;gap:13px;min-height:75px;padding:15px 18px;border:1px solid rgba(164,176,186,.14);border-radius:11px;background:rgba(25,39,55,.62)}.tip-icon,.record-icon{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#2c3c4d;color:var(--gold);font-size:15px}.record-icon{background:#304438;color:var(--mint)}.below strong{display:block;margin-bottom:4px;font:600 12px var(--display)}.below p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}.record-data{margin-left:auto;text-align:right}.record-data strong{font:600 21px var(--display)}.record-data p{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    footer{border-top:1px solid rgba(164,176,186,.13)}.footer-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#82909b;font:9px var(--mono)}.footer-inner a{transition:color .15s}.footer-inner a:hover{color:var(--mint)}.footer-links{display:flex;gap:17px}
+    @media(max-width:600px){.shell{width:calc(100% - 30px)}.topbar{height:66px}.top-note{font-size:8px;letter-spacing:.06em}.intro{padding:39px 0 24px}.intro h1{font-size:clamp(39px,11vw,55px)}.intro p{font-size:12px}.game-top{height:63px;padding:0 14px}.game-name{font-size:12px;gap:8px}.stats{gap:13px}.stat-label{font-size:8px}.stat-value{font-size:17px}.scene{height:250px}.game-controls{padding:9px 12px}.hint{font-size:10px;gap:6px}.hint-keys{display:none}.jump-button{display:inline-flex;align-items:center;justify-content:center}.below{grid-template-columns:1fr;padding:12px 0 42px;gap:9px}.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding:15px 0}.footer-links{gap:13px}.overlay-text{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <header class="shell topbar">
-    <a class="brand" href="#atas" aria-label="Ruang Pertama, ke atas"><span class="brand-mark" aria-hidden="true">r.</span> ruang pertama</a>
-    <nav class="nav" aria-label="Navigasi utama">
-      <a href="#cerita">Cerita</a>
-      <a href="#proyek">Proyek</a>
-      <a class="nav-cta" href="https://github.com/m-farrasr/First-Project" target="_blank" rel="noreferrer">Lihat di GitHub ↗</a>
-    </nav>
-  </header>
+  <header class="shell topbar"><a class="brand" href="#atas"><span class="brand-mark" aria-hidden="true">✳</span> senja studio</a><div class="top-note"><span class="live-dot" aria-hidden="true"></span> permainan kecil, istirahat besar</div></header>
   <main id="atas">
-    <section class="shell hero" aria-labelledby="hero-title">
-      <div>
-        <div class="eyebrow">Catatan perjalanan digital</div>
-        <h1 id="hero-title">Langkah pertama,<br>bukan yang <span class="highlight">terakhir.</span></h1>
-        <p class="hero-copy">Halo! Ini ruang kecil untuk belajar bikin sesuatu di internet. Mulai dari satu baris kode, berani mencoba, lalu berkembang sedikit demi sedikit.</p>
-        <div class="hero-actions">
-          <a class="button" href="#cerita">Jelajahi ceritaku <span aria-hidden="true">↘</span></a>
-          <a class="text-link" href="#proyek">Lihat proyek pertama</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-label="Ilustrasi pratinjau website dalam jendela browser" role="img">
-        <div class="art-orbit" aria-hidden="true"></div>
-        <div class="sticker sticker-star" aria-hidden="true">✳</div>
-        <div class="sticker sticker-note" aria-hidden="true"><strong>sedang</strong>bertumbuh ↗</div>
-        <div class="sticker sticker-pill" aria-hidden="true">dibuat dengan rasa ingin tahu</div>
-        <div class="browser" aria-hidden="true">
-          <div class="browser-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="address">ruang-pertama.dev</span></div>
-          <div class="browser-content">
-            <div class="mini-label">halo, dunia internet</div>
-            <div class="mini-title">Belajar.<br><span>Bikin.</span> Ulangi.</div>
-            <div class="mini-desc">Setiap hal besar dimulai dari rasa penasaran dan keberanian untuk mencoba.</div>
-            <span class="mini-button">MULAI DARI SINI ↗</span>
-            <div class="mini-footer"><span>FIRST PROJECT</span><span>01 / ∞</span></div>
-          </div>
-        </div>
-        <div class="scroll-cue">GULIR UNTUK MENJELAJAH</div>
+    <section class="shell intro"><div class="eyebrow"><span aria-hidden="true">✦</span> ARCADE MINI · 01</div><h1>Temani si kecil <em>pulang.</em></h1><p>Lari menembus senja, lompati batu dan kayu tumbang, lalu bantu si kunang-kunang mengumpulkan cahaya di sepanjang jalan.</p></section>
+    <section class="shell game-wrap" aria-label="Permainan Lompat Senja">
+      <div class="game-card">
+        <div class="game-top"><div class="game-name"><span class="game-icon" aria-hidden="true">✦</span><div>Lompat Senja<span class="game-label">JANGAN SAMPAI TERSANDUNG</span></div></div><div class="stats"><div class="stat"><span class="stat-label">Jarak</span><span class="stat-value" id="score">0000</span></div><div class="stat"><span class="stat-label">Kunang-kunang</span><span class="stat-value"><small>✦</small> <span id="fireflies">0</span></span></div></div></div>
+        <div class="scene"><canvas id="game" aria-label="Area permainan. Tekan spasi atau panah atas untuk melompat dan hindari rintangan.">Gunakan tombol Mulai, lalu tekan spasi atau panah atas untuk melompat.</canvas><div class="scene-shade" aria-hidden="true"></div><div class="game-overlay" id="overlay"><div class="overlay-box"><div class="overlay-kicker" id="overlay-kicker">PERJALANAN BARU DIMULAI</div><h2 class="overlay-title" id="overlay-title">Senja menunggumu.</h2><p class="overlay-text" id="overlay-text">Lompat melewati rintangan dan kumpulkan cahaya kecil. Seberapa jauh kamu bisa berlari?</p><button class="play-button" id="play-button" type="button">Mulai berlari <span aria-hidden="true">→</span></button></div></div></div>
+        <div class="game-controls"><div class="hint"><span>Lompat dengan</span><span class="hint-keys"><kbd class="keycap">SPASI</kbd><kbd class="keycap">↑</kbd></span><b>atau ketuk layar</b></div><div class="control-right"><button class="jump-button" id="jump-button" type="button" aria-label="Lompat">LOMPAT ↑</button><button class="pause-button" id="pause-button" type="button" aria-label="Jeda permainan" title="Jeda permainan">Ⅱ</button></div></div>
       </div>
     </section>
-    <div class="ticker" aria-label="Belajar, mencoba, berkembang">
-      <div class="ticker-track"><span>belajar hal baru</span><span class="ticker-star">✳</span><span>berani mencoba</span><span class="ticker-star">✳</span><span>bertumbuh pelan-pelan</span><span class="ticker-star">✳</span><span>belajar hal baru</span></div>
-    </div>
-    <section class="shell section" id="cerita" aria-labelledby="cerita-title">
-      <div class="section-heading">
-        <div><div class="section-tag">01 — prosesnya</div><h2 id="cerita-title">Semua dimulai<br>dari rasa penasaran.</h2></div>
-        <p class="section-intro">Belum harus jago untuk mulai. Yang penting terus belajar, menikmati proses, dan tidak takut kalau harus mengulang dari awal.</p>
-      </div>
-      <div class="cards">
-        <article class="card"><span class="card-number">LANGKAH 01</span><div class="card-icon" aria-hidden="true">&lt;/&gt;</div><h3>Mulai dari dasar</h3><p>Mengenal cara kerja web, satu konsep dan satu baris kode setiap kali.</p></article>
-        <article class="card"><span class="card-number">LANGKAH 02</span><div class="card-icon" aria-hidden="true">✳</div><h3>Berani bereksperimen</h3><p>Mencoba ide, membuat kesalahan, lalu memahami kenapa sesuatu bisa bekerja.</p></article>
-        <article class="card"><span class="card-number">LANGKAH 03</span><div class="card-icon" aria-hidden="true">↗</div><h3>Tumbuh bersama proses</h3><p>Setiap proyek adalah kesempatan untuk jadi sedikit lebih baik dari kemarin.</p></article>
-      </div>
-    </section>
-    <section class="shell" id="proyek" aria-labelledby="project-title">
-      <div class="project">
-        <div class="project-copy">
-          <div class="project-label">Proyek pertama · 2026</div>
-          <h2 id="project-title">Satu repo.<br>Banyak kemungkinan.</h2>
-          <p>Halaman ini adalah langkah awal—tempat ide-ide berikutnya akan tumbuh. Masih sederhana, tapi dibuat dengan semangat untuk terus belajar.</p>
-          <a class="project-link" href="https://github.com/m-farrasr/First-Project" target="_blank" rel="noreferrer">Jelajahi repositori <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="project-art" role="img" aria-label="Ilustrasi kartu pratinjau proyek pertama">
-          <div class="project-window" aria-hidden="true">
-            <div class="project-window-top"><span>FIRST PROJECT</span><span>● ● ●</span></div>
-            <div class="project-window-title">Sebuah ide.<br><span>Jadi nyata.</span></div>
-            <div class="project-window-line"></div><div class="project-window-line short"></div>
-            <span class="project-window-chip">STATUS: TERUS BELAJAR</span>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="shell end-note" aria-label="Penutup">
-      <p>Pelan-pelan saja.<br><span>Yang penting mulai.</span></p>
-      <a class="end-link" href="https://github.com/m-farrasr/First-Project" target="_blank" rel="noreferrer">Temui proyek ini di GitHub <span aria-hidden="true">↗</span></a>
-    </section>
+    <section class="shell below" aria-label="Info permainan"><article class="tip"><span class="tip-icon" aria-hidden="true">✧</span><div><strong>Tips kecil</strong><p>Kumpulkan kunang-kunang di udara. Makin jauh berlari, makin cepat senjanya!</p></div></article><article class="record"><span class="record-icon" aria-hidden="true">↗</span><div><strong>Rekor terbaikmu</strong><p>Disimpan di perangkat ini</p></div><div class="record-data"><strong id="best">0000</strong><p>JARAK</p></div></article></section>
   </main>
-  <footer><div class="shell footer-inner"><span>© 2026 · Dibuat sambil belajar, dengan sepenuh hati.</span><div class="footer-links"><a href="#atas">Kembali ke atas ↑</a><a href="https://github.com/m-farrasr/First-Project" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></footer>
+  <footer><div class="shell footer-inner"><span>Dibuat dengan rasa ingin tahu, ditemani senja. ✦</span><div class="footer-links"><a href="https://github.com/m-farrasr/First-Project" target="_blank" rel="noreferrer">Dibuat sambil belajar ↗</a><a href="#atas">Ke atas ↑</a></div></div></footer>
+  <script>
+    (() => {
+      const canvas = document.getElementById('game');
+      const ctx = canvas.getContext('2d');
+      const scene = canvas.parentElement;
+      const overlay = document.getElementById('overlay');
+      const playButton = document.getElementById('play-button');
+      const pauseButton = document.getElementById('pause-button');
+      const jumpButton = document.getElementById('jump-button');
+      const scoreEl = document.getElementById('score');
+      const firefliesEl = document.getElementById('fireflies');
+      const bestEl = document.getElementById('best');
+      const titleEl = document.getElementById('overlay-title');
+      const kickerEl = document.getElementById('overlay-kicker');
+      const textEl = document.getElementById('overlay-text');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0, ground = 0, state = 'ready', lastTime = 0;
+      let distance = 0, fireflies = 0, speed = 300, spawnClock = 0, glowClock = 0, groundOffset = 0;
+      let obstacles = [], lights = [], motes = [];
+      const player = { x: 82, y: 0, w: 29, h: 38, vy: 0, jumps: 0, run: 0 };
+      let best = 0;
+      try { best = Number(localStorage.getItem('lompat-senja-best')) || 0; } catch (_) { best = 0; }
+      bestEl.textContent = format(best);
+      function format(n) { return String(Math.floor(n)).padStart(4, '0'); }
+      function resize() {
+        const rect = scene.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width; height = rect.height; ground = height - 38;
+        canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        player.x = Math.min(82, width * .19); player.y = Math.min(player.y || ground - player.h, ground - player.h);
+        draw();
+      }
+      function showOverlay(kind) {
+        overlay.classList.remove('hidden');
+        if (kind === 'ready') {
+          kickerEl.textContent = 'PERJALANAN BARU DIMULAI'; titleEl.textContent = 'Senja menunggumu.';
+          textEl.textContent = 'Lompat melewati rintangan dan kumpulkan cahaya kecil. Seberapa jauh kamu bisa berlari?';
+          playButton.innerHTML = 'Mulai berlari <span aria-hidden="true">→</span>';
+        } else if (kind === 'paused') {
+          kickerEl.textContent = 'TARIK NAPAS DULU'; titleEl.textContent = 'Senja tidak ke mana-mana.';
+          textEl.textContent = `Kamu sudah berlari sejauh ${format(distance)}. Siap melanjutkan perjalanan?`;
+          playButton.innerHTML = 'Lanjutkan <span aria-hidden="true">→</span>';
+        } else {
+          kickerEl.textContent = 'PERJALANAN SELESAI'; titleEl.textContent = 'Nyaris sampai!';
+          textEl.textContent = `Kamu menempuh ${format(distance)} dan menemukan ${fireflies} kunang-kunang. Coba lagi, siapa tahu kali ini lebih jauh.`;
+          playButton.innerHTML = 'Coba lagi <span aria-hidden="true">↻</span>';
+        }
+      }
+      function begin() {
+        distance = 0; fireflies = 0; speed = 300; spawnClock = .9; glowClock = .55; groundOffset = 0;
+        obstacles = []; lights = []; motes = [];
+        player.y = ground - player.h; player.vy = 0; player.jumps = 0; player.run = 0;
+        scoreEl.textContent = '0000'; firefliesEl.textContent = '0';
+        state = 'running'; lastTime = performance.now(); overlay.classList.add('hidden');
+        pauseButton.setAttribute('aria-label', 'Jeda permainan'); pauseButton.title = 'Jeda permainan';
+      }
+      function jump() {
+        if (state !== 'running') return;
+        if (player.jumps < 2) { player.vy = player.jumps === 0 ? -625 : -535; player.jumps++; }
+      }
+      function pause() {
+        if (state === 'running') {
+          state = 'paused'; pauseButton.textContent = '▶'; pauseButton.setAttribute('aria-label', 'Lanjutkan permainan'); pauseButton.title = 'Lanjutkan permainan'; showOverlay('paused');
+        } else if (state === 'paused') beginResume();
+      }
+      function beginResume() {
+        state = 'running'; lastTime = performance.now(); overlay.classList.add('hidden');
+        pauseButton.textContent = 'Ⅱ'; pauseButton.setAttribute('aria-label', 'Jeda permainan'); pauseButton.title = 'Jeda permainan';
+      }
+      function finish() {
+        state = 'over';
+        const result = Math.floor(distance);
+        if (result > best) {
+          best = result; bestEl.textContent = format(best);
+          try { localStorage.setItem('lompat-senja-best', String(best)); } catch (_) { /* Rekor sesi tetap ditampilkan jika penyimpanan dinonaktifkan. */ }
+        }
+        showOverlay('over');
+      }
+      function roundedRect(x, y, w, h, r) {
+        ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+      }
+      function draw() {
+        if (!width || !height) return;
+        const sky = ctx.createLinearGradient(0, 0, 0, height);
+        sky.addColorStop(0, '#29475b'); sky.addColorStop(.63, '#58717a'); sky.addColorStop(1, '#a97d69');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, width, height);
+        const sunX = width * .76, sunY = height * .32, sunR = Math.min(39, height * .14);
+        const halo = ctx.createRadialGradient(sunX, sunY, sunR * .35, sunX, sunY, sunR * 2.6);
+        halo.addColorStop(0, 'rgba(255,208,126,.23)'); halo.addColorStop(1, 'rgba(255,208,126,0)');
+        ctx.fillStyle = halo; ctx.fillRect(sunX - sunR * 3, sunY - sunR * 3, sunR * 6, sunR * 6);
+        ctx.fillStyle = '#ffd58b'; ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2); ctx.fill();
+        drawCloud(width * .18, height * .22, .82); drawCloud(width * .49, height * .13, .52);
+        drawHills(height * .67, '#405866', 28, .010, groundOffset * .12);
+        drawHills(height * .76, '#314952', 22, .014, groundOffset * .24);
+        ctx.fillStyle = '#253b42'; ctx.fillRect(0, ground, width, height - ground);
+        ctx.fillStyle = '#a1c894'; ctx.fillRect(0, ground, width, 3);
+        ctx.fillStyle = 'rgba(203,213,167,.22)';
+        for (let x = -(groundOffset % 52); x < width; x += 52) { ctx.fillRect(x, ground + 14, 19, 2); ctx.fillRect(x + 27, ground + 24, 8, 2); }
+        drawShrubs();
+        lights.forEach(drawLight); obstacles.forEach(drawObstacle); drawPlayer();
+        motes.forEach(m => { ctx.globalAlpha = Math.max(0, m.life / .48); ctx.fillStyle = '#ffe39b'; ctx.beginPath(); ctx.arc(m.x, m.y, 2.5 * m.life, 0, Math.PI * 2); ctx.fill(); }); ctx.globalAlpha = 1;
+        if (state === 'running') {
+          const vignette = ctx.createLinearGradient(0, 0, 0, height);
+          vignette.addColorStop(0, 'rgba(8,18,29,.06)'); vignette.addColorStop(1, 'rgba(8,18,29,.17)');
+          ctx.fillStyle = vignette; ctx.fillRect(0, 0, width, height);
+        }
+      }
+      function drawCloud(x, y, scale) {
+        ctx.fillStyle = 'rgba(226,219,195,.13)'; ctx.beginPath();
+        ctx.arc(x, y, 13 * scale, 0, Math.PI * 2); ctx.arc(x + 13 * scale, y - 5 * scale, 17 * scale, 0, Math.PI * 2); ctx.arc(x + 31 * scale, y, 12 * scale, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(x, y, 31 * scale, 9 * scale);
+      }
+      function drawHills(base, color, amp, frequency, shift) {
+        ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, height); ctx.lineTo(0, base);
+        for (let x = 0; x <= width + 10; x += 10) ctx.lineTo(x, base + Math.sin((x + shift) * frequency) * amp + Math.sin((x + shift) * frequency * .47) * amp * .7);
+        ctx.lineTo(width, height); ctx.closePath(); ctx.fill();
+      }
+      function drawShrubs() {
+        const spacing = 105, shift = groundOffset * .48;
+        for (let n = -2; n < width / spacing + 2; n++) {
+          const x = ((n * spacing - shift) % (width + spacing) + width + spacing) % (width + spacing) - 25;
+          const y = ground - 5;
+          ctx.fillStyle = n % 2 ? '#314a49' : '#38534d';
+          ctx.beginPath(); ctx.arc(x, y - 12, 12, Math.PI, 0); ctx.arc(x + 14, y - 7, 9, Math.PI, 0); ctx.fill();
+          ctx.fillRect(x - 1, y - 9, 24, 9);
+        }
+      }
+      function drawObstacle(o) {
+        if (o.type === 'stump') {
+          ctx.fillStyle = '#674f48'; roundedRect(o.x, ground - o.h, o.w, o.h, 5); ctx.fill();
+          ctx.fillStyle = '#a4785f'; roundedRect(o.x + 3, ground - o.h + 3, o.w - 6, 8, 4); ctx.fill();
+          ctx.fillStyle = 'rgba(255,220,171,.32)'; ctx.fillRect(o.x + 5, ground - o.h + 13, 2, o.h - 18);
+        } else {
+          ctx.fillStyle = '#718085'; ctx.beginPath(); ctx.moveTo(o.x, ground); ctx.lineTo(o.x + 5, ground - o.h * .63); ctx.lineTo(o.x + o.w * .42, ground - o.h); ctx.lineTo(o.x + o.w - 3, ground - o.h * .73); ctx.lineTo(o.x + o.w, ground); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = 'rgba(229,234,216,.22)'; ctx.beginPath(); ctx.moveTo(o.x + 6, ground - o.h * .62); ctx.lineTo(o.x + o.w * .42, ground - o.h + 4); ctx.lineTo(o.x + o.w * .68, ground - o.h * .68); ctx.closePath(); ctx.fill();
+        }
+      }
+      function drawLight(l) {
+        const pulse = .78 + Math.sin(glowClock * 5 + l.phase) * .18;
+        const halo = ctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, 17 * pulse);
+        halo.addColorStop(0, 'rgba(255,231,156,.65)'); halo.addColorStop(1, 'rgba(255,231,156,0)');
+        ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(l.x, l.y, 17 * pulse, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff2b0'; ctx.beginPath(); ctx.arc(l.x, l.y, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,241,185,.65)'; ctx.beginPath(); ctx.arc(l.x - 4, l.y - 5, 1.3, 0, Math.PI * 2); ctx.fill();
+      }
+      function drawPlayer() {
+        const bob = player.jumps === 0 && state === 'running' ? Math.sin(player.run * 17) * 2 : 0;
+        const x = player.x, y = player.y + bob;
+        ctx.fillStyle = 'rgba(13,22,27,.24)'; ctx.beginPath(); ctx.ellipse(x + player.w / 2, ground + 1, player.jumps ? 12 : 17, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#a9ecd0';
+        ctx.beginPath(); ctx.ellipse(x + 14, y + 23, 12, 15, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x + 6, y + 12); ctx.lineTo(x + 6, y + 1); ctx.lineTo(x + 13, y + 9); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x + 17, y + 9); ctx.lineTo(x + 24, y); ctx.lineTo(x + 23, y + 14); ctx.fill();
+        ctx.fillStyle = '#648d7d'; ctx.beginPath(); ctx.ellipse(x + 14, y + 30, 7, 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#203b3b'; ctx.beginPath(); ctx.arc(x + 20, y + 20, 1.7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffe29b'; ctx.beginPath(); ctx.arc(x + 28, y + 27, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#d7f0cc'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + 7, y + 34); ctx.lineTo(x + 3 + Math.sin(player.run * 17) * 4, y + 39); ctx.moveTo(x + 19, y + 34); ctx.lineTo(x + 21 - Math.sin(player.run * 17) * 4, y + 39); ctx.stroke();
+      }
+      function update(dt) {
+        if (state !== 'running') return;
+        distance += speed * dt * .09;
+        speed = 300 + Math.min(205, distance * .13);
+        groundOffset += speed * dt; glowClock += dt; player.run += dt;
+        player.vy += 1730 * dt; player.y += player.vy * dt;
+        if (player.y >= ground - player.h) { player.y = ground - player.h; player.vy = 0; player.jumps = 0; }
+        spawnClock -= dt;
+        if (spawnClock <= 0) {
+          const type = Math.random() < .5 ? 'stone' : 'stump';
+          const h = type === 'stone' ? 25 + Math.random() * 13 : 31 + Math.random() * 13;
+          const w = type === 'stone' ? 27 + Math.random() * 13 : 22 + Math.random() * 9;
+          obstacles.push({ x: width + 20, w, h, type });
+          spawnClock = Math.max(.83, 1.37 - distance * .00035) + Math.random() * .28;
+        }
+        glowClock += dt;
+        if (glowClock % 1.1 < dt) lights.push({ x: width + 26, y: ground - 47 - Math.random() * 52, phase: Math.random() * 6 });
+        obstacles.forEach(o => { o.x -= speed * dt; });
+        lights.forEach(l => { l.x -= speed * dt; l.y += Math.sin(glowClock * 2 + l.phase) * 5 * dt; });
+        motes.forEach(m => { m.x += m.vx * dt; m.y += m.vy * dt; m.vy += 230 * dt; m.life -= dt; });
+        obstacles = obstacles.filter(o => o.x + o.w > -10);
+        lights = lights.filter(l => l.x > -12);
+        motes = motes.filter(m => m.life > 0);
+        const px = player.x + 5, py = player.y + 5, pw = player.w - 9, ph = player.h - 7;
+        for (const o of obstacles) {
+          if (px < o.x + o.w - 3 && px + pw > o.x + 3 && py < ground && py + ph > ground - o.h + 3) { finish(); break; }
+        }
+        if (state !== 'running') return;
+        for (let i = lights.length - 1; i >= 0; i--) {
+          const l = lights[i];
+          if (px < l.x + 10 && px + pw > l.x - 10 && py < l.y + 10 && py + ph > l.y - 10) {
+            lights.splice(i, 1); fireflies++;
+            firefliesEl.textContent = String(fireflies);
+            for (let k = 0; k < 7; k++) motes.push({ x: l.x, y: l.y, vx: (Math.random() - .5) * 100, vy: -Math.random() * 100, life: .42 });
+          }
+        }
+        scoreEl.textContent = format(distance);
+      }
+      function frame(now) {
+        const dt = Math.min((now - lastTime) / 1000, .04); lastTime = now;
+        update(dt); draw(); requestAnimationFrame(frame);
+      }
+      playButton.addEventListener('click', () => state === 'paused' ? beginResume() : begin());
+      pauseButton.addEventListener('click', () => { if (state === 'running' || state === 'paused') pause(); });
+      jumpButton.addEventListener('pointerdown', event => { event.preventDefault(); jump(); });
+      canvas.addEventListener('pointerdown', () => { if (state === 'running') jump(); });
+      window.addEventListener('keydown', event => {
+        if (event.code === 'Escape' && (state === 'running' || state === 'paused')) { event.preventDefault(); pause(); return; }
+        if ((event.code === 'Space' || event.code === 'ArrowUp' || event.code === 'KeyW') && !event.repeat) {
+          if (event.target instanceof Element && event.target.closest('button,a')) return;
+          event.preventDefault(); jump();
+        }
+      });
+      document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'running') pause(); });
+      const observer = new ResizeObserver(resize); observer.observe(scene);
+      resize(); showOverlay('ready'); requestAnimationFrame(frame);
+    })();
+  </script>
 </body>
 </html>
