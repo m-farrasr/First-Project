@@ -1,4 +1,4 @@
 # First-Project
 Proyek pertama di Github
 
-Hmm akun masih belajar
+Hmm aku masih belajar
